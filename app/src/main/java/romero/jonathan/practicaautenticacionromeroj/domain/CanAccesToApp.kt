@@ -11,7 +11,9 @@ class CanAccessToApp {
         val currentVersion = repository.getCurrentVersion() //1.0.3
         val minAllowedVersion = repository.getMinAllowedVersion() //1.0.2
 
-        for((currentPart, minVersionPart) in currentVersion.zip(minAllowedVersion)){
+        for (index in 0 until maxOf(currentVersion.size, minAllowedVersion.size)) {
+            val currentPart = currentVersion.getOrElse(index) { 0 }
+            val minVersionPart = minAllowedVersion.getOrElse(index) { 0 }
             if(currentPart!=minVersionPart){
                 return currentPart > minVersionPart
             }

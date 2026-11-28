@@ -23,6 +23,25 @@
           "other_platform_oauth_client": []
         }
       }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:540045570253:android:798061c7044759b3f3f984",
+        "android_client_info": {
+          "package_name": "romero.jonathan.practicaautenticacionromeroj"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAMai2MZnrd2EfYSAvMMbtY3HMZ5TbZQOk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
     }
   ],
   "configuration_version": "1"
