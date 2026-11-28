@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "540045570253",
+    "project_id": "ejemplologin-79b89",
+    "storage_bucket": "ejemplologin-79b89.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:540045570253:android:678ef5cb20ea3becf3f984",
+        "android_client_info": {
+          "package_name": "romero.jonathan.ejemploauthfirebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAMai2MZnrd2EfYSAvMMbtY3HMZ5TbZQOk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
