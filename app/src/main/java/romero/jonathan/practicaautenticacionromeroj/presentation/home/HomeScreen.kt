@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -45,6 +46,7 @@ import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
 import romero.jonathan.practicaautenticacionromeroj.presentation.model.Artist
 import romero.jonathan.practicaautenticacionromeroj.presentation.model.Player
+
 
 
 @Composable
@@ -162,6 +164,7 @@ fun ArtistItem(artist: Artist, onItemSelected: (Artist) -> Unit) {
                 .size(60.dp)
                 .clip(CircleShape),
             model = artist.image,
+            placeholder = if (LocalInspectionMode.current) painterResource(R.drawable.arte) else null,
             contentDescription = "Artists image",
         )
         Spacer(modifier = Modifier.height(4.dp))
@@ -172,10 +175,11 @@ fun ArtistItem(artist: Artist, onItemSelected: (Artist) -> Unit) {
 @Preview
 @Composable
 fun ArtistItemPreview() {
+    val context = LocalContext.current
     val artist = Artist(
         "Pepe",
         "El mejor",
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwyXeKDN29AmZgZPLS7n0Bepe8QmVappBwZCeA3XWEbWNdiDFB",
+        "android.resource://${context.packageName}/${R.drawable.arte}",
 //        emptyList()
     )
     ArtistItem(artist = artist) {}

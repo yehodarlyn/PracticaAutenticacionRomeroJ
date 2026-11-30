@@ -10,7 +10,6 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.google.firebase.auth.FirebaseAuth
-import androidx.compose.runtime.remember
 
 @Composable
 fun NavigationWrapper(
@@ -18,9 +17,6 @@ fun NavigationWrapper(
     auth: FirebaseAuth
 ) {
 
-    val startDestination = remember(auth) {
-        if (auth.currentUser == null) "initial" else "home"
-    }
     val navigateToHome: () -> Unit = {
         navHostController.navigate("home") {
             popUpTo("initial") { inclusive = true }
@@ -28,14 +24,14 @@ fun NavigationWrapper(
         }
     }
 
-    NavHost(navController = navHostController, startDestination = startDestination) {
+    NavHost(navController = navHostController, startDestination = "initial") {
         composable("initial") {
             InitialScreen(
                 navigateToLogin = { navHostController.navigate("logIn") },
                 navigateToSignUp = { navHostController.navigate("signUp") }
             )
         }
-        composable("logIn") { LoginScreen(auth, navigateToHome) }
+        composable("logIn")     { LoginScreen(auth, navigateToHome) }
         composable("signUp") { SignUpScreen(auth, navigateToHome) }
         composable("home") { HomeScreen() }
     }
